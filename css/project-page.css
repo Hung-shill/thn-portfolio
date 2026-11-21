@@ -543,3 +543,58 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---------- Capstone power system ---------- */
+
+.power-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 2rem;
+  margin: 1.5rem 0 0;
+  max-width: 52rem;
+}
+
+.power-specs dt {
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.power-specs dd {
+  margin: 0.1rem 0 0;
+  font-weight: 500;
+}
+
+.power-subheading {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 2rem 0 0.4rem;
+}
+
+.wiring-figure {
+  margin: 1.5rem 0 0;
+}
+
+/* The diagram is very wide: show it at a readable size and let it scroll sideways */
+.wiring-figure__scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--corner-radius);
+  background: #ffffff;
+}
+
+.wiring-figure__scroll img {
+  display: block;
+  width: 3400px;
+  max-width: none;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .power-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .wiring-figure__scroll img {
+    width: 2600px;
+  }
+}
