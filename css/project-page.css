@@ -570,31 +570,8 @@
   margin: 2rem 0 0.4rem;
 }
 
-.wiring-figure {
-  margin: 1.5rem 0 0;
-}
-
-/* The diagram is very wide: show it at a readable size and let it scroll sideways */
-.wiring-figure__scroll {
-  overflow-x: auto;
-  border: 1px solid var(--color-line);
-  border-radius: var(--corner-radius);
-  background: #ffffff;
-}
-
-.wiring-figure__scroll img {
-  display: block;
-  width: 3400px;
-  max-width: none;
-  height: auto;
-}
-
 @media (max-width: 640px) {
   .power-specs {
     grid-template-columns: 1fr;
-  }
-
-  .wiring-figure__scroll img {
-    width: 2600px;
   }
 }

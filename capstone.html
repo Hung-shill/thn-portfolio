@@ -135,12 +135,16 @@
           </div>
           <div>
             <dt>Protection</dt>
-            <dd>40 A main fuse, 30 A drive fuse, 6-circuit fuse block</dd>
+            <dd>
+              40 A main fuse, 30 A drive fuse, 6-circuit branch fuse block,
+              SU60A contactor with precharge
+            </dd>
           </div>
           <div>
             <dt>Motor controller</dt>
             <dd>
-              Roboteq SDC2160, with voltage, current, speed, and watchdog limits
+              Roboteq SDC2160, 12 A limit per motor, plus voltage, speed, and
+              watchdog limits
             </dd>
           </div>
           <div>
@@ -157,15 +161,19 @@
           </div>
           <div>
             <dt>Charging</dt>
-            <dd>29.2 V 4 A charger through a covered charge port</dd>
+            <dd>
+              29.2 V 4 A charger through a charge port under a hinged cover
+            </dd>
           </div>
         </dl>
         <div class="section-text">
           <h3 class="power-subheading">Safety chain</h3>
           <p>
-            The stop path is wired in hardware, so it works even if the software
-            crashes. Pressing the e-stop in the handle, or opening the
-            charge-port cover, tells the motor controller to stop at once.
+            The stop path is wired in hardware, so it works even with the Jetson
+            and Teensy unplugged. Pressing the latching e-stop on the handle, or
+            opening the charge-port cover, tells the motor controller to stop at
+            once. Because the cover must be open to charge, the robot will not
+            drive while charging.
           </p>
           <p>
             A 3 second timer then cuts the main contactor and the brake supply.
@@ -173,29 +181,16 @@
             brake supply turns off, so losing power also means stopping.
           </p>
         </div>
-        <figure class="wiring-figure">
-          <div
-            class="wiring-figure__scroll"
-            tabindex="0"
-            aria-label="Power wiring diagram, scrolls sideways"
-          >
-            <img
-              src="./images/capstone/cad/power-wiring-diagram.jpg"
-              alt="Power wiring diagram: battery through fuses to the motor controller, compute, and charge port, with the orange safety chain from the e-stop and charge-port cover to the timer, contactor, and brakes"
-              loading="lazy"
-            />
-          </div>
+        <figure class="work-figure">
+          <img
+            src="./images/capstone/cad/power-system-simplified.png"
+            alt="Simplified power system: battery, off switch, main fuses, contactor, motor controller, and drive motors in the main path; charger, charge port, branch fuses, and converters feeding the Jetson Orin Nano and Teensy; and the safety chain from the e-stop and cover switches to the 3 second timer"
+            class="work-figure__image"
+            loading="lazy"
+          />
           <figcaption class="work-figure__caption">
-            Power wiring diagram. Scroll sideways to follow it. Red is power,
-            grey dashed is return, orange is the safety chain, blue is handle
-            signals, purple dotted is USB data.
-            <a
-              class="text-link"
-              href="./images/capstone/cad/power-wiring-diagram.jpg"
-              target="_blank"
-              rel="noopener"
-              >Open full size</a
-            >
+            Simplified power system. Red is the power path, orange is the
+            hard-wired safety chain, and purple is USB data from the Jetson.
           </figcaption>
         </figure>
       </section>
